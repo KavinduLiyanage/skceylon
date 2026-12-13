@@ -231,6 +231,10 @@ export const COMPLIANCE = [
   "Independent lab report and samples on request",
 ] as const;
 
+/** Single-sentence compliance note shown above the copyright line in the footer. */
+export const FOOTER_NOTE =
+  "SK Ceylon is a coco peat and coir exporter in Sri Lanka. Export documentation, including CDA export permit, phytosanitary certificate and fumigation, is arranged to destination and shipment requirements. Independent lab reports and product samples are available on request.";
+
 /** "Why Choose Us" feature cards on the home page. */
 export const FEATURES = [
   {
