@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { MillPhotos } from "@/components/MillPhotos";
 import { RfqSection } from "@/components/RfqSection";
+import { SectionHeading } from "@/components/SectionHeading";
 import { SpecLedger } from "@/components/SpecLedger";
+import { MILL_GRID } from "@/content/mill";
 import { COMPANY, MARKETS, VISION_MISSION } from "@/content/site";
 import { pageMeta } from "@/content/seo";
 
@@ -80,6 +83,18 @@ export default function AboutPage() {
             framed
             className="self-start lg:mt-2"
           />
+        </div>
+      </section>
+
+      <section id="mill" className="border-t border-rule">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <SectionHeading
+            eyebrow="Inside our mill"
+            title="Where your order is made."
+          />
+          <div className="mt-10">
+            <MillPhotos photos={MILL_GRID} />
+          </div>
         </div>
       </section>
 

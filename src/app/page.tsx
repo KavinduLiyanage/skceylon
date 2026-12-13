@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CtaLink } from "@/components/CtaLink";
+import { MillPhotos } from "@/components/MillPhotos";
 import { RfqSection } from "@/components/RfqSection";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCTS, productThumb } from "@/content/products";
 import { GUIDES, readingMinutes } from "@/content/guides";
+import { MILL_STRIP } from "@/content/mill";
 import { CHECKPOINTS } from "@/content/quality";
 import { COMPLIANCE, FEATURES, MARKETS, rfqMailto } from "@/content/site";
 import { pageMeta } from "@/content/seo";
@@ -201,6 +203,27 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mill photos */}
+      <section className="border-b border-rule">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              eyebrow="Inside our mill"
+              title="Where your order is made."
+            />
+            <Link
+              href="/about/#mill"
+              className="font-mono text-xs font-medium text-green-deep underline-offset-4 hover:underline"
+            >
+              More from the mill →
+            </Link>
+          </div>
+          <div className="mt-10">
+            <MillPhotos photos={MILL_STRIP} layout="strip" />
           </div>
         </div>
       </section>
