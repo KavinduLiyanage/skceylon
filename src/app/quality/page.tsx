@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RfqSection } from "@/components/RfqSection";
 import { SpecLedger } from "@/components/SpecLedger";
+import { MILL_PHOTOS, millPhotoSrc } from "@/content/mill";
 import { CHECKPOINTS, QUOTATION_INCLUDES } from "@/content/quality";
 import { KEY_SPECS } from "@/content/site";
 import { pageMeta } from "@/content/seo";
@@ -13,6 +15,9 @@ export const metadata: Metadata = pageMeta({
   path: "/quality/",
 });
 
+/** The photo shown beside the page introduction. */
+const LEAD_PHOTO = MILL_PHOTOS[0];
+
 export default function QualityPage() {
   return (
     <>
@@ -22,21 +27,38 @@ export default function QualityPage() {
             crumbs={[{ label: "Home", href: "/" }, { label: "Quality" }]}
             currentPath="/quality/"
           />
-          <h1 className="mt-6 max-w-2xl font-display text-4xl leading-tight font-medium text-ink text-balance sm:text-5xl">
-            Consistency isn&rsquo;t claimed. It&rsquo;s measured.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft">
-            Coco peat fails buyers in predictable ways: salt that wasn&rsquo;t
-            washed out, moisture that wasn&rsquo;t controlled, loading that
-            wasn&rsquo;t watched. Our process is four checkpoints, each one
-            closing off a specific way a shipment goes wrong.
-          </p>
-          <SpecLedger
-            rows={KEY_SPECS}
-            caption="Standard specification"
-            framed
-            className="mt-8 max-w-2xl"
-          />
+          <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_400px] lg:items-end lg:gap-14">
+            <div>
+              <h1 className="max-w-2xl font-display text-4xl leading-tight font-medium text-ink text-balance sm:text-5xl">
+                Consistency isn&rsquo;t claimed. It&rsquo;s measured.
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft">
+                Coco peat fails buyers in predictable ways: salt that wasn&rsquo;t
+                washed out, moisture that wasn&rsquo;t controlled, loading that
+                wasn&rsquo;t watched. Our process is four checkpoints, each one
+                closing off a specific way a shipment goes wrong.
+              </p>
+              <SpecLedger
+                rows={KEY_SPECS}
+                caption="Standard specification"
+                framed
+                className="mt-8 max-w-2xl"
+              />
+            </div>
+            <figure>
+              <Image
+                src={millPhotoSrc(LEAD_PHOTO)}
+                alt={LEAD_PHOTO.alt}
+                width={LEAD_PHOTO.width}
+                height={LEAD_PHOTO.height}
+                sizes="(min-width: 1024px) 400px, 100vw"
+                className="h-auto w-full rounded-xl border border-rule bg-parchment"
+              />
+              <figcaption className="mt-2.5 font-mono text-xs leading-relaxed text-ink-soft">
+                {LEAD_PHOTO.caption}
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, COMPLIANCE, NAV_LINKS, rfqMailto } from "@/content/site";
+import { COMPANY, FOOTER_NOTE, NAV_LINKS, rfqMailto } from "@/content/site";
 import { PRODUCTS } from "@/content/products";
 import { SocialLinks } from "./SocialLinks";
 import { WhatsAppLinks } from "./WhatsAppLinks";
@@ -79,11 +79,11 @@ export function Footer() {
 
         <div className="mt-12 border-t border-paper/20 pt-6">
           <p className="font-mono text-[0.625rem] leading-relaxed tracking-wide text-paper/70">
-            {COMPLIANCE.join(" · ")}
+            {FOOTER_NOTE}
           </p>
           <p className="mt-3 font-mono text-[0.625rem] text-paper/65">
-            © {new Date().getFullYear()} {COMPANY.name} · {COMPANY.city},{" "}
-            {COMPANY.country}
+            © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.{" "}
+            {COMPANY.city}, {COMPANY.country}
           </p>
         </div>
       </div>
